@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | ROPAGRI SRL</title>
+<meta name="description" content="Contactez Ropagri SRL, entreprise agricole familiale basee a Berloz. Demandes professionnelles : exploitants agricoles, professionnels du secteur et partenaires.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Big+Shoulders+Display:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ee;
+  --bg-2:#eee9dc;
+  --panel:#ffffff;
+  --green:#2f3d2c;
+  --green-2:#4a5c41;
+  --leaf:#9cb88f;
+  --ink:#232620;
+  --muted:#6f7268;
+  --line:rgba(35,38,32,.13);
+  --line-dark:rgba(246,244,238,.18);
+  --cream:#faf8f3;
+  --accent:#b9924f;
+  --maxw:1280px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+::selection{background:var(--accent);color:var(--cream)}
+body{
+  font-family:'Archivo',sans-serif;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E"),
+    radial-gradient(1000px 520px at 100% -10%, rgba(74,92,65,.10), transparent 60%),
+    radial-gradient(760px 460px at -10% 35%, rgba(185,146,79,.08), transparent 62%),
+    linear-gradient(180deg, #f9f7f1 0%, #f6f4ee 45%, #f1ede2 100%);
+  background-blend-mode:overlay,normal,normal,normal;
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--green-2);border:2px solid var(--bg)}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 30px}
+
+.topbar{position:fixed;inset:0 0 auto 0;z-index:45;background:rgba(246,244,238,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{height:80px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:32px;letter-spacing:.02em;text-transform:uppercase;color:var(--green)}
+.logo span{color:var(--accent)}
+.nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted);transition:.2s;padding-bottom:4px;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--green)}
+.nav a.active{color:var(--green);border-color:var(--accent)}
+
+.corners{position:relative}
+.corners::before,.corners::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--accent);pointer-events:none;z-index:2}
+.corners::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.corners::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--green-2);font-weight:600;margin-bottom:16px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--accent)}
+
+.page-header{padding:142px 0 64px;position:relative;overflow:hidden;background:var(--green) center/cover no-repeat}
+.page-header::before{content:"";position:absolute;inset:0;background:linear-gradient(125deg, rgba(24,32,22,.92) 20%, rgba(24,32,22,.72) 100%)}
+.page-header .wrap{position:relative;z-index:1}
+.page-header .kicker{color:var(--leaf)}
+.page-header h1{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(32px,5.2vw,58px);line-height:1.08;color:var(--cream)}
+.page-header p{color:var(--cream);opacity:.82;max-width:60ch;margin-top:14px;font-size:16px}
+.divider{height:4px;background:var(--green)}
+
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:34px}
+.head-text .kicker{margin-bottom:14px}
+.head h3{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1.08;letter-spacing:.005em;color:var(--ink)}
+.head p{max-width:60ch;color:var(--muted);font-size:15px;margin-top:10px}
+
+.feature{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:280px;display:flex;align-items:center}
+.feature-media{position:absolute;inset:-15%;width:130%;height:130%;object-fit:cover;will-change:transform}
+.feature::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(125deg, rgba(24,32,22,.88) 16%, rgba(24,32,22,.3) 60%, rgba(24,32,22,.85) 100%)}
+.feature-content{position:relative;z-index:2;padding:44px;max-width:540px}
+.feature-content .kicker{color:var(--leaf)}
+.feature-content h4{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(24px,3.6vw,38px);line-height:1.12;color:var(--cream)}
+.feature-content p{color:rgba(250,248,243,.82);font-size:14px;margin-top:10px;max-width:48ch}
+@media (max-width:700px){.feature{min-height:220px}.feature-content{padding:28px}}
+
+.contact-layout{display:grid;grid-template-columns:1.3fr .9fr;gap:30px;align-items:start}
+.form-box{border:1px solid var(--line);background:var(--panel);padding:30px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1 / -1}
+.field label{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{
+  font-family:'Archivo',sans-serif;font-size:14px;color:var(--ink);
+  border:1px solid var(--line);background:var(--bg);padding:12px 14px;
+  transition:.2s var(--ease);
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--green-2)}
+.field textarea{resize:vertical;min-height:96px}
+.form-note{font-size:12px;color:var(--muted);margin-top:18px;font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border:2px solid transparent;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;transition:.2s var(--ease);cursor:pointer}
+.btn-main{background:var(--accent);border-color:var(--accent);color:var(--cream)}
+.btn-main:hover{background:transparent;color:var(--accent)}
+
+.box{border:1px solid var(--line);background:var(--panel)}
+.box-head{background:var(--green);color:var(--cream);font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:24px;line-height:1;padding:16px 22px;letter-spacing:.03em}
+.box-body{padding:8px 22px 4px}
+.box .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.box .row:last-child{border-bottom:none}
+.k{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.v{display:block;font-size:15px;font-weight:700;text-align:right}
+.social{display:flex;gap:10px;flex-wrap:wrap;padding:18px 22px 22px}
+.social a{padding:11px 16px;border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:.2s}
+.social a:hover{border-color:var(--green-2);color:var(--green)}
+.map{min-height:280px;overflow:hidden;border:1px solid var(--line);margin-top:14px}
+.map iframe{width:100%;height:100%;border:0;min-height:280px;filter:sepia(.18) hue-rotate(40deg) saturate(.85) brightness(.98)}
+
+footer{background:var(--green);color:var(--cream);padding:50px 0}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot b{display:block;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;letter-spacing:.04em;margin-bottom:10px}
+.foot p,.foot a{font-size:13px;font-family:'JetBrains Mono',monospace;letter-spacing:.02em;color:rgba(250,248,243,.78)}
+.foot-links{display:flex;flex-direction:column;gap:8px}
+.foot-links a:hover{color:var(--leaf)}
+.foot-bottom{margin-top:34px;padding-top:20px;border-top:1px solid var(--line-dark);font-size:12px;font-family:'JetBrains Mono',monospace;color:rgba(250,248,243,.6)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1024px){
+  .contact-layout{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .wrap{padding:0 18px}
+  .topbar .wrap{height:auto;padding:14px 18px 16px;align-items:flex-start;flex-direction:column;gap:10px}
+  .logo{font-size:26px}
+  .nav{gap:14px}
+  .page-header{padding-top:150px}
+  .form-grid{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html">ROP<span>AGRI</span></a>
+    <nav class="nav">
+      <a href="index.html">Accueil</a>
+      <a href="pomme-de-terre.html">Pomme de terre</a>
+      <a href="gestion-exploitation.html">Gestion d'exploitation</a>
+      <a href="materiel.html">Materiel</a>
+      <a href="a-propos.html">A propos</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-header" style="background-image:url('assets/banner/7.webp')">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="kicker">Contact</span>
+        <h1>Nous contacter</h1>
+        <p>Ropagri travaille avec des exploitants agricoles, des professionnels du secteur et des partenaires agricoles. Merci de privilegier les demandes professionnelles via le formulaire ci-dessous.</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </section>
+
+  <section class="feature reveal" style="padding:0">
+    <img class="feature-media" src="assets/banner/6.webp" alt="Equipe Ropagri disponible sur le terrain">
+    <div class="feature-content">
+      <span class="kicker">A votre disposition</span>
+      <h4>Une equipe disponible sur le terrain</h4>
+      <p>Pour toute demande professionnelle (devis, planification, partenariat), privilegiez le formulaire ci-dessous : nous revenons vers vous rapidement.</p>
+    </div>
+  </section>
+
+  <section style="border-bottom:none">
+    <div class="wrap">
+      <div class="contact-layout reveal">
+        <div class="form-box">
+          <span class="kicker">Formulaire de contact</span>
+          <h3 style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:28px;margin-bottom:18px;color:var(--ink)">Decrivez votre demande</h3>
+          <form id="contactForm" class="form-grid">
+            <div class="field">
+              <label for="nom">Nom</label>
+              <input type="text" id="nom" name="nom" required>
+            </div>
+            <div class="field">
+              <label for="societe">Societe / Exploitation</label>
+              <input type="text" id="societe" name="societe">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+            <div class="field">
+              <label for="telephone">Telephone</label>
+              <input type="tel" id="telephone" name="telephone">
+            </div>
+            <div class="field">
+              <label for="type_demande">Type de demande</label>
+              <select id="type_demande" name="type_demande">
+                <option value="Pomme de terre de A a Z">Pomme de terre de A a Z</option>
+                <option value="Gestion complete d'exploitation">Gestion complete d'exploitation</option>
+                <option value="Travaux agricoles et prestations exterieures">Travaux agricoles et prestations exterieures</option>
+                <option value="Parc materiel">Parc materiel</option>
+                <option value="Autre demande professionnelle">Autre demande professionnelle</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="localisation">Localisation</label>
+              <input type="text" id="localisation" name="localisation" placeholder="Commune / region">
+            </div>
+            <div class="field">
+              <label for="culture">Type de culture / exploitation</label>
+              <input type="text" id="culture" name="culture">
+            </div>
+            <div class="field">
+              <label for="periode">Periode souhaitee</label>
+              <input type="text" id="periode" name="periode" placeholder="Ex : printemps 2027">
+            </div>
+            <div class="field full">
+              <label for="besoin">Besoin precis</label>
+              <textarea id="besoin" name="besoin"></textarea>
+            </div>
+            <div class="field full">
+              <label for="message">Message libre</label>
+              <textarea id="message" name="message"></textarea>
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn btn-main">Envoyer la demande</button>
+              <p class="form-note">En cliquant sur "Envoyer la demande", votre client mail s'ouvre avec les informations pre-remplies, a destination de info@ropagri.be.</p>
+            </div>
+          </form>
+        </div>
+
+        <div>
+          <div class="box">
+            <div class="box-head">Coordonnees</div>
+            <div class="box-body">
+              <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:info@ropagri.be">info@ropagri.be</a></span></div>
+              <div class="row"><span class="k">Telephone</span><span class="v"><a href="tel:+32475823186">+32 475 82 31 86</a></span></div>
+              <div class="row"><span class="k">Siege social</span><span class="v">Rue de la Forge 22, 4257 Berloz</span></div>
+              <div class="row"><span class="k">Unite d'etablissement</span><span class="v">Rue des Doules 28, 4257 Berloz</span></div>
+            </div>
+            <div class="social">
+              <a href="https://www.facebook.com/ropagri" target="_blank" rel="noopener">Facebook</a>
+              <a href="https://www.instagram.com/ropagriteam/" target="_blank" rel="noopener">Instagram @ropagriteam</a>
+            </div>
+          </div>
+          <aside class="map corners">
+            <iframe loading="lazy" title="Carte Berloz" src="https://www.openstreetmap.org/export/embed.html?bbox=5.1385%2C50.6661%2C5.1928%2C50.6865&layer=mapnik&marker=50.6750%2C5.1657"></iframe>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:none;padding-top:0">
+    <div class="wrap">
+      <div class="box reveal" style="max-width:72ch">
+        <div class="box-head">Candidature spontanee</div>
+        <div class="box-body" style="padding-bottom:18px">
+          <p style="color:var(--muted);font-size:14px;padding:14px 0 0">ROPAGRI reste attentif aux profils motives par le travail agricole et les interventions de terrain. Une candidature spontanee peut etre envoyee par email.</p>
+        </div>
+        <div class="social" style="padding-top:0">
+          <a href="mailto:info@ropagri.be">Envoyer une candidature</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <b>ROPAGRI SRL</b>
+        <p>Entreprise agricole familiale basee a Berloz depuis 1993. Prestations agricoles completes, pomme de terre de A a Z et gestion d'exploitation.</p>
+      </div>
+      <div class="foot-links">
+        <b>Navigation</b>
+        <a href="index.html">Accueil</a>
+        <a href="pomme-de-terre.html">Pomme de terre</a>
+        <a href="gestion-exploitation.html">Gestion d'exploitation</a>
+        <a href="materiel.html">Materiel</a>
+        <a href="a-propos.html">A propos</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="foot-links">
+        <b>Contact</b>
+        <a href="mailto:info@ropagri.be">info@ropagri.be</a>
+        <a href="tel:+32475823186">+32 475 82 31 86</a>
+        <a href="https://www.facebook.com/ropagri" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/ropagriteam/" target="_blank" rel="noopener">Instagram @ropagriteam</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      Rue de la Forge 22, 4257 Berloz — TVA BE 0450.392.081 — © <span id="yr"></span> ROPAGRI SRL
+    </div>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+},{threshold:.14});
+document.querySelectorAll('.reveal').forEach((el)=>io.observe(el));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+function initParallax(){
+  const items=document.querySelectorAll('.feature-media');
+  if(!items.length)return;
+  function update(){
+    const vh=window.innerHeight;
+    items.forEach((img)=>{
+      const rect=img.parentElement.getBoundingClientRect();
+      const center=rect.top+rect.height/2;
+      const offset=(center-vh/2)*0.12;
+      img.style.transform='translateY('+offset+'px) scale(1.15)';
+    });
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+}
+
+initParallax();
+
+const contactForm=document.getElementById('contactForm');
+contactForm.addEventListener('submit',(event)=>{
+  event.preventDefault();
+  const data=new FormData(contactForm);
+  const get=(name)=>(data.get(name)||'').toString().trim();
+
+  const societe=get('societe');
+  const nom=get('nom');
+  const typeDemande=get('type_demande');
+  const subject='Demande professionnelle - '+typeDemande+(societe ? ' - '+societe : '');
+
+  const lines=[
+    'Nom : '+nom,
+    'Societe / Exploitation : '+societe,
+    'Email : '+get('email'),
+    'Telephone : '+get('telephone'),
+    'Type de demande : '+typeDemande,
+    'Localisation : '+get('localisation'),
+    'Type de culture / exploitation : '+get('culture'),
+    'Periode souhaitee : '+get('periode'),
+    '',
+    'Besoin precis :',
+    get('besoin'),
+    '',
+    'Message :',
+    get('message')
+  ];
+
+  const body=lines.join('\n');
+  window.location.href='mailto:info@ropagri.be?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

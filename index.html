@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROPAGRI SRL | Travaux agricoles, pomme de terre et gestion d'exploitation a Berloz</title>
+<meta name="description" content="Ropagri SRL, entreprise agricole familiale a Berloz depuis 1993. Pomme de terre de A a Z, gestion complete d'exploitation, travaux agricoles et parc materiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Big+Shoulders+Display:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ee;
+  --bg-2:#eee9dc;
+  --panel:#ffffff;
+  --green:#2f3d2c;
+  --green-2:#4a5c41;
+  --leaf:#9cb88f;
+  --ink:#232620;
+  --muted:#6f7268;
+  --line:rgba(35,38,32,.13);
+  --line-dark:rgba(246,244,238,.18);
+  --cream:#faf8f3;
+  --accent:#b9924f;
+  --maxw:1280px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+::selection{background:var(--accent);color:var(--cream)}
+body{
+  font-family:'Archivo',sans-serif;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E"),
+    radial-gradient(1000px 520px at 100% -10%, rgba(74,92,65,.10), transparent 60%),
+    radial-gradient(760px 460px at -10% 35%, rgba(185,146,79,.08), transparent 62%),
+    linear-gradient(180deg, #f9f7f1 0%, #f6f4ee 45%, #f1ede2 100%);
+  background-blend-mode:overlay,normal,normal,normal;
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--green-2);border:2px solid var(--bg)}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 30px}
+
+.topbar{position:fixed;inset:0 0 auto 0;z-index:45;background:rgba(246,244,238,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{height:80px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:32px;letter-spacing:.02em;text-transform:uppercase;color:var(--green)}
+.logo span{color:var(--accent)}
+.nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted);transition:.2s;padding-bottom:4px;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--green)}
+.nav a.active{color:var(--green);border-color:var(--accent)}
+
+.corners{position:relative}
+.corners::before,.corners::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--accent);pointer-events:none;z-index:2}
+.corners::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.corners::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+
+.kicker{display:inline-flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--green-2);font-weight:600;margin-bottom:16px}
+.kicker::before{
+  content:"";flex-shrink:0;width:26px;height:12px;background:var(--accent);
+  clip-path:polygon(0 0,100% 0,100% 16.6%,0 16.6%,0 41.6%,69% 41.6%,69% 58.3%,0 58.3%,0 83.3%,38% 83.3%,38% 100%,0 100%);
+}
+
+.hero{padding:142px 0 0;position:relative;overflow:hidden}
+.hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#10160e}
+.hero-media iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-height:100%;min-width:177.78vh;transform:translate(-50%,-50%);border:0;pointer-events:none}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(125deg, rgba(24,32,22,.92) 14%, rgba(24,32,22,.55) 56%, rgba(24,32,22,.94) 100%),
+    linear-gradient(0deg, rgba(24,32,22,.65), transparent 45%);
+  z-index:-1;
+}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:30px;align-items:end;padding-bottom:60px}
+.hero h1{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(36px,6.4vw,76px);line-height:1.02;letter-spacing:-.01em;color:var(--cream)}
+.hero h1 b{color:var(--leaf);font-weight:800}
+.hero p{font-size:17px;color:var(--cream);opacity:.78;max-width:58ch;margin-top:18px}
+.hero-actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border:2px solid transparent;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;transition:.2s var(--ease);cursor:pointer}
+.btn-main{background:var(--accent);border-color:var(--accent);color:var(--cream)}
+.btn-main:hover{background:transparent;color:var(--accent);border-color:var(--accent)}
+.btn-ghost{border-color:var(--line-dark);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--leaf);color:var(--leaf)}
+
+.divider{height:30px;background:repeating-linear-gradient(180deg,var(--green) 0 3px,transparent 3px 9px)}
+
+.marquee{padding:16px 0;background:var(--green);overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:34px;animation:scroll 36s linear infinite;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
+.marquee .track span::after{content:"•";margin:0 0 0 34px;color:var(--leaf)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+.head{position:relative;display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:34px}
+.head::before{
+  content:"";position:absolute;top:-24px;right:-30px;width:280px;height:170px;z-index:0;
+  background:repeating-linear-gradient(180deg,var(--green) 0 2px,transparent 2px 12px);
+  opacity:.06;
+  -webkit-mask-image:linear-gradient(115deg,transparent 8%,#000 65%);
+  mask-image:linear-gradient(115deg,transparent 8%,#000 65%);
+  pointer-events:none;
+}
+.head-text .kicker{margin-bottom:14px}
+.head h3{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(32px,5vw,58px);line-height:1.04;letter-spacing:-.01em;color:var(--ink)}
+.head p{max-width:60ch;color:var(--muted);font-size:15px;margin-top:10px}
+
+.reperes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.repere{position:relative;border:1px solid var(--line);padding:24px 20px;background:var(--panel)}
+.repere b{display:block;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:44px;line-height:1;color:var(--green);margin-bottom:8px}
+.repere span{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.service{position:relative;border:1px solid var(--line);padding:26px 22px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:var(--panel);transition:border-color .25s var(--ease)}
+.service:hover{border-color:var(--green-2)}
+.service h4{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:24px;line-height:1.1;color:var(--ink)}
+.service h4::after{content:"";display:block;width:36px;height:3px;background:var(--accent);margin:10px 0}
+.service p{font-size:14px;color:var(--muted)}
+.service .more{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--green-2)}
+.service:hover .more{color:var(--accent)}
+
+.photo-carousel{border:1px solid var(--line);padding:14px;background:var(--panel)}
+.carousel-viewport{overflow:hidden}
+.carousel-track{display:flex;gap:14px;transition:transform .6s var(--ease)}
+.carousel-slide{position:relative;flex:0 0 calc((100% - 28px)/3);overflow:hidden;border:1px solid var(--line);background:#10160e;aspect-ratio:4/3}
+.carousel-slide img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.96);transition:transform .7s var(--ease)}
+.carousel-slide:hover img{transform:scale(1.08)}
+.carousel-slide figcaption{position:absolute;left:0;bottom:0;padding:9px 14px;background:var(--green);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--cream)}
+.carousel-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.carousel-actions{display:flex;gap:8px}
+.carousel-btn{padding:11px 16px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.carousel-btn:hover{border-color:var(--green-2);color:var(--green)}
+.carousel-state{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+@media (max-width:900px){.carousel-slide{flex:0 0 calc((100% - 14px)/2)}}
+@media (max-width:600px){.carousel-slide{flex:0 0 100%}}
+
+.feature{position:relative;overflow:hidden;border:1px solid var(--line);min-height:320px;display:flex;align-items:center;margin-top:30px}
+.feature-media{position:absolute;inset:-15%;width:130%;height:130%;object-fit:cover;will-change:transform}
+.feature::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(125deg, rgba(24,32,22,.88) 16%, rgba(24,32,22,.3) 60%, rgba(24,32,22,.85) 100%)}
+.feature-content{position:relative;z-index:2;padding:44px;max-width:540px}
+.feature-content .kicker{color:var(--leaf)}
+.feature-content h4{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(24px,3.6vw,38px);line-height:1.12;color:var(--cream)}
+.feature-content p{color:rgba(250,248,243,.82);font-size:14px;margin-top:10px;max-width:48ch}
+@media (max-width:700px){.feature{min-height:260px}.feature-content{padding:28px}}
+
+.video-flow{border:1px solid var(--line);padding:14px;background:var(--panel)}
+.video-player{position:relative;border:1px solid var(--line);overflow:hidden;background:#10160e}
+.video-player iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.video-categories{display:flex;gap:8px;overflow:auto;padding-top:14px;scrollbar-width:thin}
+.video-category{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 14px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:.2s}
+.video-category.active{border-color:var(--green);background:var(--green);color:var(--cream)}
+.video-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.video-actions{display:flex;gap:8px}
+.video-btn{padding:11px 16px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.video-btn:hover{border-color:var(--green-2);color:var(--green)}
+.video-state{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.video-rail{display:flex;gap:8px;overflow:auto;padding-top:14px;scrollbar-width:thin}
+.video-chip{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 14px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;font-weight:600;cursor:pointer;transition:.2s;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.video-chip.active{border-color:var(--green);background:rgba(74,92,65,.08);color:var(--green)}
+.video-note{margin-top:12px;font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+
+.contact-cta{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
+.contact-cta p{color:var(--muted);font-size:15px;max-width:54ch}
+.contact-info{border:1px solid var(--line);background:var(--panel);padding:24px}
+.contact-info .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.contact-info .row:last-child{border-bottom:none}
+.contact-info .k{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.contact-info .v{display:block;font-size:15px;font-weight:700;text-align:right}
+
+footer{background:var(--green);color:var(--cream);padding:50px 0}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot b{display:block;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;letter-spacing:.04em;margin-bottom:10px}
+.foot p,.foot a{font-size:13px;font-family:'JetBrains Mono',monospace;letter-spacing:.02em;color:rgba(250,248,243,.78)}
+.foot-links{display:flex;flex-direction:column;gap:8px}
+.foot-links a:hover{color:var(--leaf)}
+.foot-bottom{margin-top:34px;padding-top:20px;border-top:1px solid var(--line-dark);font-size:12px;font-family:'JetBrains Mono',monospace;color:rgba(250,248,243,.6)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reperes .repere:nth-child(2),.services .service:nth-child(2){transition-delay:.08s}
+.reperes .repere:nth-child(3),.services .service:nth-child(3){transition-delay:.16s}
+.reperes .repere:nth-child(4),.services .service:nth-child(4){transition-delay:.24s}
+
+@media (max-width:1024px){
+  .hero-grid,.contact-cta{grid-template-columns:1fr}
+  .reperes,.services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .wrap{padding:0 18px}
+  .topbar .wrap{height:auto;padding:14px 18px 16px;align-items:flex-start;flex-direction:column;gap:10px}
+  .logo{font-size:26px}
+  .nav{gap:14px}
+  .hero{padding-top:150px}
+  .hero-grid{padding-bottom:40px}
+  .services,.reperes{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html">ROP<span>AGRI</span></a>
+    <nav class="nav">
+      <a href="index.html" class="active">Accueil</a>
+      <a href="pomme-de-terre.html">Pomme de terre</a>
+      <a href="gestion-exploitation.html">Gestion d'exploitation</a>
+      <a href="materiel.html">Materiel</a>
+      <a href="a-propos.html">A propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="accueil">
+    <div class="hero-media">
+      <iframe src="https://www.youtube.com/embed/2BEDjYOAQjQ?autoplay=1&mute=1&controls=0&loop=1&playlist=2BEDjYOAQjQ&playsinline=1&rel=0&modestbranding=1&showinfo=0&disablekb=1" title="Video Ropagri en lecture automatique" allow="autoplay; encrypted-media" tabindex="-1" aria-hidden="true"></iframe>
+    </div>
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="kicker">Depuis 1993 — Berloz, Belgique</span>
+        <h1>Travaux agricoles, pomme de terre <b>et gestion d'exploitation</b></h1>
+        <p>Ropagri SRL est une entreprise agricole familiale basee a Berloz, active depuis 1993. Plus de 30 ans d'experience au service des exploitants agricoles et des professionnels du secteur, du travail de culture au suivi complet d'exploitation.</p>
+        <div class="hero-actions">
+          <a class="btn btn-main" href="#services">Decouvrir nos services</a>
+          <a class="btn btn-ghost" href="contact.html">Prendre contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </section>
+
+  <div class="marquee">
+    <div class="track">
+      <span>Pomme de terre de A a Z</span>
+      <span>Gestion complete d'exploitation</span>
+      <span>Travaux agricoles et prestations exterieures</span>
+      <span>Parc materiel adapte aux travaux exigeants</span>
+      <span>Pomme de terre de A a Z</span>
+      <span>Gestion complete d'exploitation</span>
+      <span>Travaux agricoles et prestations exterieures</span>
+      <span>Parc materiel adapte aux travaux exigeants</span>
+    </div>
+  </div>
+
+  <section id="apropos">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text reveal">
+          <span class="kicker">01 — Ropagri</span>
+          <h3>Une entreprise agricole familiale, experimentee et reguliere</h3>
+          <p>Ropagri accompagne les professionnels du secteur agricole avec une approche complete, du travail de culture au suivi d'exploitation, en s'appuyant sur plus de 30 ans d'experience et un parc materiel adapte aux travaux agricoles exigeants.</p>
+        </div>
+      </div>
+      <div class="reperes">
+        <article class="repere reveal"><b>1993</b><span>Date de creation</span></article>
+        <article class="repere reveal"><b>30+</b><span>Annees d'experience</span></article>
+        <article class="repere reveal"><b>Berloz</b><span>Base operationnelle, Belgique</span></article>
+        <article class="repere reveal"><b>Familiale</b><span>Societe SRL, gestion familiale</span></article>
+      </div>
+      <div class="feature reveal">
+        <img class="feature-media" src="assets/realisations/10.webp" alt="Materiel Ropagri sur le terrain">
+        <div class="feature-content">
+          <span class="kicker">Sur le terrain</span>
+          <h4>Plus de 30 ans d'experience au service des exploitants</h4>
+          <p>Une presence reguliere campagne apres campagne, avec un parc materiel adapte aux exigences des travaux agricoles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="travaux-internes">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text reveal">
+          <span class="kicker">02 — Notre exploitation</span>
+          <h3>Travaux realises pour notre exploitation</h3>
+          <p>Avant d'intervenir pour d'autres professionnels, ROPAGRI s'appuie sur une experience concrete acquise chaque saison sur ses propres terres et cultures.</p>
+        </div>
+      </div>
+      <p style="color:var(--muted);font-size:15px;max-width:70ch;margin-bottom:30px">ROPAGRI realise une partie importante de ses travaux agricoles pour sa propre exploitation. Cette experience quotidienne permet de garder une approche concrete du terrain, des saisons, du materiel et des contraintes rencontrees par les exploitants agricoles.</p>
+      <div class="services">
+        <article class="service reveal">
+          <div>
+            <h4>Cultures et suivi des terres</h4>
+            <p>Suivi des cultures, preparation des terres et organisation des interventions selon les saisons.</p>
+          </div>
+        </article>
+        <article class="service reveal">
+          <div>
+            <h4>Pomme de terre</h4>
+            <p>Travaux lies a la pomme de terre : preparation, plantation, suivi, defanage, arrachage, stockage, mise en caisse et destockage.</p>
+          </div>
+        </article>
+        <article class="service reveal">
+          <div>
+            <h4>Recolte et moisson</h4>
+            <p>Operations de recolte et de moisson realisees avec le materiel adapte aux besoins de l'exploitation.</p>
+          </div>
+        </article>
+        <article class="service reveal">
+          <div>
+            <h4>Transport agricole</h4>
+            <p>Transport des recoltes, des produits agricoles et du materiel dans le cadre des activites de l'exploitation.</p>
+          </div>
+        </article>
+        <article class="service reveal">
+          <div>
+            <h4>Stockage et organisation</h4>
+            <p>Gestion du stockage, de la mise en caisse et des operations de destockage selon les besoins de l'exploitation.</p>
+          </div>
+        </article>
+        <article class="service reveal">
+          <div>
+            <h4>Materiel agricole</h4>
+            <p>Utilisation quotidienne d'un parc materiel adapte aux travaux agricoles, aux cultures et aux prestations de terrain.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text reveal">
+          <span class="kicker">03 — Prestations</span>
+          <h3>Prestations pour professionnels agricoles</h3>
+          <p>En complement de ses propres travaux, Ropagri propose ses services aux exploitants agricoles, professionnels du secteur et partenaires agricoles.</p>
+        </div>
+      </div>
+      <div class="services">
+        <article class="service reveal">
+          <div>
+            <h4>Pomme de terre de A a Z</h4>
+            <p>De la preparation des terres au stockage, Ropagri accompagne les cultures de pommes de terre a chaque etape.</p>
+          </div>
+          <a class="more" href="pomme-de-terre.html">En savoir plus →</a>
+        </article>
+        <article class="service reveal">
+          <div>
+            <h4>Gestion complete d'exploitation</h4>
+            <p>Organisation, suivi des cultures et accompagnement regulier depuis plus de 20 ans.</p>
+          </div>
+          <a class="more" href="gestion-exploitation.html">En savoir plus →</a>
+        </article>
+        <article class="service reveal">
+          <div>
+            <h4>Prestations pour autrui et travaux a facon</h4>
+            <p>Semis, recolte, moisson, transport et stockage realises avec notre parc materiel.</p>
+          </div>
+          <a class="more" href="gestion-exploitation.html#travaux">En savoir plus →</a>
+        </article>
+        <article class="service reveal">
+          <div>
+            <h4>Parc materiel</h4>
+            <p>Un parc complet pour gerer des travaux agricoles importants avec autonomie, reactivite et regularite.</p>
+          </div>
+          <a class="more" href="materiel.html">En savoir plus →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text reveal">
+          <span class="kicker">04 — Photos</span>
+          <h3>Sur le terrain</h3>
+          <p>Quelques images de nos chantiers et de notre materiel.</p>
+        </div>
+      </div>
+      <div class="photo-carousel reveal" id="photoCarousel">
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+        <div class="carousel-tools">
+          <div class="carousel-actions">
+            <button type="button" class="carousel-btn" id="carouselPrev">Photo precedente</button>
+            <button type="button" class="carousel-btn" id="carouselNext">Photo suivante</button>
+          </div>
+          <div class="carousel-state" id="carouselState">Photo 01/11</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text reveal">
+          <span class="kicker">05 — Videos</span>
+          <h3>Nos travaux en video</h3>
+          <p>Plantation, arrachage, semis et moisson : un apercu de nos interventions sur le terrain.</p>
+        </div>
+      </div>
+      <div class="video-flow reveal" id="videoFlow">
+        <div class="video-player corners">
+          <iframe id="videoPlayer" title="Lecteur video Ropagri" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="video-categories" id="videoCategories"></div>
+        <div class="video-toolbar">
+          <div class="video-actions">
+            <button type="button" class="video-btn" id="videoPrev">Video precedente</button>
+            <button type="button" class="video-btn" id="videoNext">Video suivante</button>
+          </div>
+          <div class="video-state" id="videoState">Lecture auto active</div>
+        </div>
+        <div class="video-rail" id="videoRail"></div>
+        <p class="video-note">Autoplay navigateur : la lecture automatique fonctionne en mode muet. La piste avance automatiquement toutes les 45 secondes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-bottom:none">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text reveal">
+          <span class="kicker">05 — Contact</span>
+          <h3>Travaillons ensemble</h3>
+        </div>
+      </div>
+      <div class="contact-cta reveal">
+        <div>
+          <p>Ropagri travaille avec des exploitants agricoles, des professionnels du secteur et des partenaires agricoles. Les demandes professionnelles sont traitees en priorite via le formulaire de contact.</p>
+          <div class="hero-actions" style="margin-top:24px">
+            <a class="btn btn-main" style="color:var(--cream)" href="contact.html">Acceder au formulaire de contact</a>
+          </div>
+        </div>
+        <div class="contact-info">
+          <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:info@ropagri.be">info@ropagri.be</a></span></div>
+          <div class="row"><span class="k">Telephone</span><span class="v"><a href="tel:+32475823186">+32 475 82 31 86</a></span></div>
+          <div class="row"><span class="k">Localisation</span><span class="v">Berloz, Belgique</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <b>ROPAGRI SRL</b>
+        <p>Entreprise agricole familiale basee a Berloz depuis 1993. Prestations agricoles completes, pomme de terre de A a Z et gestion d'exploitation.</p>
+      </div>
+      <div class="foot-links">
+        <b>Navigation</b>
+        <a href="index.html">Accueil</a>
+        <a href="pomme-de-terre.html">Pomme de terre</a>
+        <a href="gestion-exploitation.html">Gestion d'exploitation</a>
+        <a href="materiel.html">Materiel</a>
+        <a href="a-propos.html">A propos</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="foot-links">
+        <b>Contact</b>
+        <a href="mailto:info@ropagri.be">info@ropagri.be</a>
+        <a href="tel:+32475823186">+32 475 82 31 86</a>
+        <a href="https://www.facebook.com/ropagri" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/ropagriteam/" target="_blank" rel="noopener">Instagram @ropagriteam</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      Rue de la Forge 22, 4257 Berloz — TVA BE 0450.392.081 — © <span id="yr"></span> ROPAGRI SRL
+    </div>
+  </div>
+</footer>
+
+<!--
+  Checklist medias a recuperer pour la page Accueil :
+  - Une video de presentation generale (terrain + materiel) pour le fond du hero, en remplacement de la video actuelle
+  - Photos recentes terrain/materiel pour le carrousel (en complement de assets/banner et assets/realisations)
+-->
+
+<script>
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+},{threshold:.14});
+document.querySelectorAll('.reveal').forEach((el)=>io.observe(el));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+function initCarousel(trackId, stateId, prevId, nextId, items){
+  const track=document.getElementById(trackId);
+  const state=document.getElementById(stateId);
+  const prev=document.getElementById(prevId);
+  const next=document.getElementById(nextId);
+  if(!track||!state||!prev||!next||!items.length)return;
+
+  let index=0;
+  let timer;
+
+  track.innerHTML='';
+  items.forEach((item)=>{
+    const slide=document.createElement('figure');
+    slide.className='carousel-slide corners';
+    const img=document.createElement('img');
+    img.src=item.src;
+    img.alt=item.alt;
+    img.loading='lazy';
+    const figcaption=document.createElement('figcaption');
+    figcaption.textContent=item.caption;
+    slide.appendChild(img);
+    slide.appendChild(figcaption);
+    track.appendChild(slide);
+  });
+
+  function visibleCount(){
+    if(window.innerWidth<=720)return 1;
+    if(window.innerWidth<=1080)return 2;
+    return 3;
+  }
+
+  function maxIndex(){
+    return Math.max(0,items.length-visibleCount());
+  }
+
+  function render(){
+    const slide=track.children[0];
+    const step=slide?slide.getBoundingClientRect().width+parseFloat(getComputedStyle(track).gap||0):0;
+    track.style.transform='translateX(-'+(index*step)+'px)';
+    state.textContent='Photo '+String(index+1).padStart(2,'0')+'/'+String(items.length).padStart(2,'0');
+  }
+
+  function go(delta){
+    const max=maxIndex();
+    index=(index+delta+max+1)%(max+1);
+    render();
+  }
+
+  function startAuto(){
+    clearInterval(timer);
+    timer=setInterval(()=>go(1),5000);
+  }
+
+  prev.addEventListener('click',()=>{go(-1);startAuto();});
+  next.addEventListener('click',()=>{go(1);startAuto();});
+  window.addEventListener('resize',()=>{
+    if(index>maxIndex())index=maxIndex();
+    render();
+  });
+
+  render();
+  startAuto();
+}
+
+function initParallax(){
+  const items=document.querySelectorAll('.feature-media');
+  if(!items.length)return;
+  function update(){
+    const vh=window.innerHeight;
+    items.forEach((img)=>{
+      const rect=img.parentElement.getBoundingClientRect();
+      const center=rect.top+rect.height/2;
+      const offset=(center-vh/2)*0.12;
+      img.style.transform='translateY('+offset+'px) scale(1.15)';
+    });
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+}
+
+function initVideoFlow(playerId, categoryId, railId, statusId, prevId, nextId, videos){
+  const player=document.getElementById(playerId);
+  const categoryRail=document.getElementById(categoryId);
+  const rail=document.getElementById(railId);
+  const status=document.getElementById(statusId);
+  const prev=document.getElementById(prevId);
+  const next=document.getElementById(nextId);
+  if(!player||!categoryRail||!rail||!status||!prev||!next||!videos.length)return;
+
+  let index=0;
+  let activeCategory='Toutes';
+  let filteredVideos=[];
+  let timer;
+  const chips=[];
+  const categoryChips=[];
+  const buildUrl=(id)=>"https://www.youtube.com/embed/"+id+"?autoplay=1&mute=1&controls=1&rel=0&modestbranding=1&playsinline=1&loop=1&playlist="+id;
+
+  function detectCategory(title){
+    const text=title.toLowerCase();
+    if(text.includes('plantation')||text.includes('planting'))return 'Plantation';
+    if(text.includes('arrachage')||text.includes('recolte'))return 'Arrachage/Recolte';
+    if(text.includes('semis')||text.includes('moisson')||text.includes('ble'))return 'Semis/Moisson';
+    return 'Autres travaux';
+  }
+
+  function startAuto(){
+    clearInterval(timer);
+    timer=setInterval(()=>activate(index+1),45000);
+  }
+
+  function activate(i){
+    index=(i+filteredVideos.length)%filteredVideos.length;
+    player.src=buildUrl(filteredVideos[index].id);
+    chips.forEach((chip,chipIndex)=>chip.classList.toggle('active',chipIndex===index));
+    status.textContent="Lecture auto active - "+activeCategory+" - Video "+String(index+1).padStart(2,'0')+"/"+filteredVideos.length;
+  }
+
+  videos.forEach((video)=>{video.category=detectCategory(video.title);});
+  const categories=['Toutes'].concat(Array.from(new Set(videos.map((video)=>video.category))));
+
+  function renderVideoChips(){
+    rail.innerHTML='';
+    chips.length=0;
+    filteredVideos.forEach((video,i)=>{
+      const chip=document.createElement('button');
+      chip.type='button';
+      chip.className='video-chip';
+      chip.textContent='Video '+(i+1);
+      chip.title=video.title;
+      chip.addEventListener('click',()=>activate(i));
+      rail.appendChild(chip);
+      chips.push(chip);
+    });
+  }
+
+  function setCategory(category){
+    activeCategory=category;
+    filteredVideos=category==='Toutes' ? videos : videos.filter((video)=>video.category===category);
+    index=0;
+    categoryChips.forEach((chip)=>chip.classList.toggle('active',chip.dataset.cat===category));
+    renderVideoChips();
+    activate(0);
+  }
+
+  categories.forEach((category)=>{
+    const chip=document.createElement('button');
+    chip.type='button';
+    chip.className='video-category';
+    chip.dataset.cat=category;
+    chip.textContent=category;
+    chip.addEventListener('click',()=>setCategory(category));
+    categoryRail.appendChild(chip);
+    categoryChips.push(chip);
+  });
+
+  prev.addEventListener('click',()=>activate(index-1));
+  next.addEventListener('click',()=>activate(index+1));
+
+  setCategory('Toutes');
+  startAuto();
+
+  rail.addEventListener('mouseenter',()=>clearInterval(timer));
+  rail.addEventListener('mouseleave',startAuto);
+}
+
+initCarousel('carouselTrack','carouselState','carouselPrev','carouselNext',[
+  {src:'assets/banner/4.webp',alt:'Photo agricole 1',caption:'Campagne agricole'},
+  {src:'assets/banner/6.webp',alt:'Photo agricole 2',caption:'Materiel de terrain'},
+  {src:'assets/banner/7.webp',alt:'Photo agricole 3',caption:'Travail en parcelle'},
+  {src:'assets/banner/9.webp',alt:'Photo agricole 4',caption:'Logistique de chantier'},
+  {src:'assets/realisations/1.webp',alt:'Photo agricole 5',caption:'Travaux mecanises'},
+  {src:'assets/realisations/2.webp',alt:'Photo agricole 6',caption:'Recolte et logistique'},
+  {src:'assets/realisations/3.webp',alt:'Photo agricole 7',caption:'Soutien aux cultures'},
+  {src:'assets/realisations/5.webp',alt:'Photo agricole 8',caption:'Materiel specialise'},
+  {src:'assets/realisations/8.webp',alt:'Photo agricole 9',caption:'Intervention de saison'},
+  {src:'assets/realisations/10.webp',alt:'Photo agricole 10',caption:'Chantier en cours'},
+  {src:'assets/realisations/11.webp',alt:'Photo agricole 11',caption:'Equipe sur le terrain'}
+]);
+
+initParallax();
+
+initVideoFlow('videoPlayer','videoCategories','videoRail','videoState','videoPrev','videoNext',[
+  {id:'2BEDjYOAQjQ',title:'Arrachage PDT - 2 Grimme Varitron et 3 tracteurs Fendt - Ropagri'},
+  {id:'w3yCJG5UP2s',title:'Fendt 1050 Plantations 2021 - Ropagri SPRL'},
+  {id:'Q4dS9LNZ1zY',title:'Arrachage PDT - Grimme Varitron 470 et 470 XL - Ropagri'},
+  {id:'xyPgusfWkso',title:'Plantation de PDT en 16 rangs - Fendt et Grimme - Ropagri'},
+  {id:'SXvZo2jyJik',title:'FENDT 1050 at PLANTING POTATOES 2020 - Ropagri'},
+  {id:'ib9q0sTJcfE',title:'Arrachage PDT - AVR Puma 3 et Grimme Varitron 470'},
+  {id:'0i-gu-LLJSY',title:'Semis de bles en Fendt 1050 et Horsch Pronto 6 - Ropagri'},
+  {id:'XUOgnKzfAYI',title:'Plantation PDT en Fendt 936 G7 et Grimme - Ropagri'},
+  {id:'sXEsKJ6W8fc',title:'Planting Potatoes - Fendt 1050 et Grimme GL 860 - Ropagri'},
+  {id:'9K275D41VBg',title:'Arrachage de PDT 2021 - Grimme EVO 290 et Varitron 470 - Ropagri'},
+  {id:'SbKcAhNcBlY',title:'Claas Lexion 670 TT - Fendt 930 et 936 - Ropagri a la moisson'},
+  {id:'Y5NZXd01G3Y',title:'Plantation PDT 2025 avec 4 tracteurs Fendt - Ropagri'}
+]);
+</script>
+</body>
+</html>

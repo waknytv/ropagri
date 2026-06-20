@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parc materiel | ROPAGRI SRL</title>
+<meta name="description" content="Tracteurs, camions, arracheuses automotrices, moissonneuse-batteuse et machines specifiques : le parc materiel de Ropagri, entreprise agricole a Berloz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Big+Shoulders+Display:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ee;
+  --bg-2:#eee9dc;
+  --panel:#ffffff;
+  --green:#2f3d2c;
+  --green-2:#4a5c41;
+  --leaf:#9cb88f;
+  --ink:#232620;
+  --muted:#6f7268;
+  --line:rgba(35,38,32,.13);
+  --line-dark:rgba(246,244,238,.18);
+  --cream:#faf8f3;
+  --accent:#b9924f;
+  --maxw:1280px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+::selection{background:var(--accent);color:var(--cream)}
+body{
+  font-family:'Archivo',sans-serif;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E"),
+    radial-gradient(1000px 520px at 100% -10%, rgba(74,92,65,.10), transparent 60%),
+    radial-gradient(760px 460px at -10% 35%, rgba(185,146,79,.08), transparent 62%),
+    linear-gradient(180deg, #f9f7f1 0%, #f6f4ee 45%, #f1ede2 100%);
+  background-blend-mode:overlay,normal,normal,normal;
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--green-2);border:2px solid var(--bg)}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 30px}
+
+.topbar{position:fixed;inset:0 0 auto 0;z-index:45;background:rgba(246,244,238,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{height:80px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:32px;letter-spacing:.02em;text-transform:uppercase;color:var(--green)}
+.logo span{color:var(--accent)}
+.nav{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.nav a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--muted);transition:.2s;padding-bottom:4px;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--green)}
+.nav a.active{color:var(--green);border-color:var(--accent)}
+
+.corners{position:relative}
+.corners::before,.corners::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--accent);pointer-events:none;z-index:2}
+.corners::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.corners::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--green-2);font-weight:600;margin-bottom:16px}
+.kicker::before{content:"";width:26px;height:2px;background:var(--accent)}
+
+.page-header{padding:142px 0 64px;position:relative;overflow:hidden;background:var(--green) center/cover no-repeat}
+.page-header::before{content:"";position:absolute;inset:0;background:linear-gradient(125deg, rgba(24,32,22,.92) 20%, rgba(24,32,22,.72) 100%)}
+.page-header .wrap{position:relative;z-index:1}
+.page-header .kicker{color:var(--leaf)}
+.page-header h1{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(32px,5.2vw,58px);line-height:1.08;color:var(--cream)}
+.page-header p{color:var(--cream);opacity:.82;max-width:60ch;margin-top:14px;font-size:16px}
+.divider{height:4px;background:var(--green)}
+
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:34px}
+.head-text .kicker{margin-bottom:14px}
+.head h3{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1.08;letter-spacing:.005em;color:var(--ink)}
+.head p{max-width:60ch;color:var(--muted);font-size:15px;margin-top:10px}
+
+.fleet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fleet-item{border:1px solid var(--line);padding:26px 22px;background:var(--panel);transition:border-color .25s var(--ease)}
+.fleet-item:hover{border-color:var(--green-2)}
+.fleet-item h4{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:22px;line-height:1.1;color:var(--ink)}
+.fleet-item h4::after{content:"";display:block;width:36px;height:3px;background:var(--accent);margin:10px 0}
+.fleet-item p{font-size:14px;color:var(--muted)}
+
+.photo-carousel{border:1px solid var(--line);padding:14px;background:var(--panel)}
+.carousel-viewport{overflow:hidden}
+.carousel-track{display:flex;gap:14px;transition:transform .6s var(--ease)}
+.carousel-slide{position:relative;flex:0 0 calc((100% - 28px)/3);overflow:hidden;border:1px solid var(--line);background:#10160e;aspect-ratio:4/3}
+.carousel-slide img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.96);transition:transform .7s var(--ease)}
+.carousel-slide:hover img{transform:scale(1.08)}
+.carousel-slide figcaption{position:absolute;left:0;bottom:0;padding:9px 14px;background:var(--green);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--cream)}
+@media (max-width:900px){.carousel-slide{flex:0 0 calc((100% - 14px)/2)}}
+@media (max-width:600px){.carousel-slide{flex:0 0 100%}}
+
+.feature{position:relative;overflow:hidden;border:1px solid var(--line);min-height:320px;display:flex;align-items:center;margin-top:30px}
+.feature-media{position:absolute;inset:-15%;width:130%;height:130%;object-fit:cover;will-change:transform}
+.feature::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(125deg, rgba(24,32,22,.88) 16%, rgba(24,32,22,.3) 60%, rgba(24,32,22,.85) 100%)}
+.feature-content{position:relative;z-index:2;padding:44px;max-width:540px}
+.feature-content .kicker{color:var(--leaf)}
+.feature-content h4{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:clamp(24px,3.6vw,38px);line-height:1.12;color:var(--cream)}
+.feature-content p{color:rgba(250,248,243,.82);font-size:14px;margin-top:10px;max-width:48ch}
+@media (max-width:700px){.feature{min-height:260px}.feature-content{padding:28px}}
+
+.carousel-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.carousel-actions{display:flex;gap:8px}
+.carousel-btn{padding:11px 16px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.carousel-btn:hover{border-color:var(--green-2);color:var(--green)}
+.carousel-state{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+.video-flow{border:1px solid var(--line);padding:14px;background:var(--panel)}
+.video-player{position:relative;border:1px solid var(--line);overflow:hidden;background:#10160e}
+.video-player iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.video-categories{display:flex;gap:8px;overflow:auto;padding-top:14px;scrollbar-width:thin}
+.video-category{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 14px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:.2s}
+.video-category.active{border-color:var(--green);background:var(--green);color:var(--cream)}
+.video-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.video-actions{display:flex;gap:8px}
+.video-btn{padding:11px 16px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.video-btn:hover{border-color:var(--green-2);color:var(--green)}
+.video-state{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.video-rail{display:flex;gap:8px;overflow:auto;padding-top:14px;scrollbar-width:thin}
+.video-chip{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 14px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;font-weight:600;cursor:pointer;transition:.2s;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.video-chip.active{border-color:var(--green);background:rgba(74,92,65,.08);color:var(--green)}
+.video-note{margin-top:12px;font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+
+.cta{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta p{color:var(--muted);max-width:54ch}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border:2px solid transparent;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;transition:.2s var(--ease);cursor:pointer}
+.btn-main{background:var(--accent);border-color:var(--accent);color:var(--cream)}
+.btn-main:hover{background:transparent;color:var(--accent)}
+
+footer{background:var(--green);color:var(--cream);padding:50px 0}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.foot b{display:block;font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:20px;letter-spacing:.04em;margin-bottom:10px}
+.foot p,.foot a{font-size:13px;font-family:'JetBrains Mono',monospace;letter-spacing:.02em;color:rgba(250,248,243,.78)}
+.foot-links{display:flex;flex-direction:column;gap:8px}
+.foot-links a:hover{color:var(--leaf)}
+.foot-bottom{margin-top:34px;padding-top:20px;border-top:1px solid var(--line-dark);font-size:12px;font-family:'JetBrains Mono',monospace;color:rgba(250,248,243,.6)}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.fleet-grid .fleet-item:nth-child(2){transition-delay:.06s}
+.fleet-grid .fleet-item:nth-child(3){transition-delay:.12s}
+.fleet-grid .fleet-item:nth-child(4){transition-delay:.18s}
+.fleet-grid .fleet-item:nth-child(5){transition-delay:.24s}
+.fleet-grid .fleet-item:nth-child(6){transition-delay:.3s}
+
+@media (max-width:1024px){
+  .fleet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .wrap{padding:0 18px}
+  .topbar .wrap{height:auto;padding:14px 18px 16px;align-items:flex-start;flex-direction:column;gap:10px}
+  .logo{font-size:26px}
+  .nav{gap:14px}
+  .page-header{padding-top:150px}
+  .fleet-grid{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="index.html">ROP<span>AGRI</span></a>
+    <nav class="nav">
+      <a href="index.html">Accueil</a>
+      <a href="pomme-de-terre.html">Pomme de terre</a>
+      <a href="gestion-exploitation.html">Gestion d'exploitation</a>
+      <a href="materiel.html" class="active">Materiel</a>
+      <a href="a-propos.html">A propos</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-header" style="background-image:url('assets/banner/9.webp')">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="kicker">Materiel</span>
+        <h1>Parc materiel</h1>
+        <p>Un parc materiel complet pour gerer des travaux agricoles importants avec autonomie, reactivite et regularite.</p>
+      </div>
+    </div>
+    <div class="divider"></div>
+  </section>
+
+  <section id="parc">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text reveal">
+          <span class="kicker">01 — Le parc</span>
+          <h3>Un materiel adapte a chaque type de travaux</h3>
+          <p>Tracteurs, camions, arracheuses, moissonneuse-batteuse et machines specifiques : un ensemble coherent pour intervenir sur l'ensemble des travaux agricoles.</p>
+        </div>
+      </div>
+      <div class="fleet-grid">
+        <article class="fleet-item reveal">
+          <h4>Tracteurs</h4>
+          <p>Un important parc de tracteurs Fendt, mobilisable selon les chantiers et les periodes de campagne.</p>
+        </article>
+        <article class="fleet-item reveal">
+          <h4>Camions</h4>
+          <p>Plusieurs camions pour le transport des recoltes et du materiel entre les parcelles et les lieux de stockage.</p>
+        </article>
+        <article class="fleet-item reveal">
+          <h4>Arracheuses automotrices</h4>
+          <p>Plusieurs arracheuses automotrices Grimme Varitron pour l'arrachage mecanise des pommes de terre.</p>
+        </article>
+        <article class="fleet-item reveal">
+          <h4>Moissonneuse-batteuse</h4>
+          <p>Une moissonneuse-batteuse Claas Lexion pour les travaux de moisson.</p>
+        </article>
+        <article class="fleet-item reveal">
+          <h4>Machines specifiques</h4>
+          <p>Planteuses, semoirs et autres machines specifiques (Grimme, Horsch, AVR) adaptees aux differents travaux agricoles.</p>
+        </article>
+        <article class="fleet-item reveal">
+          <h4>Entretien et disponibilite</h4>
+          <p>Un materiel entretenu regulierement pour assurer la disponibilite et la regularite des interventions.</p>
+        </article>
+      </div>
+      <div class="feature reveal">
+        <img class="feature-media" src="assets/realisations/2.webp" alt="Materiel Ropagri pret pour le terrain">
+        <div class="feature-content">
+          <span class="kicker">Disponibilite</span>
+          <h4>Un materiel toujours pret pour le terrain</h4>
+          <p>Tracteurs, arracheuses et machines specifiques entretenus regulierement pour assurer la continuite des interventions tout au long de la campagne.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text reveal">
+          <span class="kicker">02 — Photos</span>
+          <h3>Le materiel sur le terrain</h3>
+          <p>Quelques images de notre materiel en intervention.</p>
+        </div>
+      </div>
+      <div class="photo-carousel reveal" id="photoCarousel">
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+        <div class="carousel-tools">
+          <div class="carousel-actions">
+            <button type="button" class="carousel-btn" id="carouselPrev">Photo precedente</button>
+            <button type="button" class="carousel-btn" id="carouselNext">Photo suivante</button>
+          </div>
+          <div class="carousel-state" id="carouselState">Photo 01/11</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="wrap">
+      <div class="head">
+        <div class="head-text reveal">
+          <span class="kicker">03 — Videos</span>
+          <h3>Le materiel en action</h3>
+          <p>Toutes nos videos de terrain, classees automatiquement par categorie.</p>
+        </div>
+      </div>
+      <div class="video-flow reveal" id="videoFlow">
+        <div class="video-player corners">
+          <iframe id="videoPlayer" title="Lecteur video Ropagri" loading="eager" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="video-categories" id="videoCategories"></div>
+        <div class="video-toolbar">
+          <div class="video-actions">
+            <button type="button" class="video-btn" id="videoPrev">Video precedente</button>
+            <button type="button" class="video-btn" id="videoNext">Video suivante</button>
+          </div>
+          <div class="video-state" id="videoState">Lecture auto active</div>
+        </div>
+        <div class="video-rail" id="videoRail"></div>
+        <p class="video-note">Autoplay navigateur : la lecture automatique fonctionne en mode muet. La piste avance automatiquement toutes les 45 secondes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="border-bottom:none">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <span class="kicker">04 — Contact</span>
+          <p>Pour une prestation necessitant un materiel specifique, contactez-nous afin d'en discuter.</p>
+        </div>
+        <a class="btn btn-main" href="contact.html">Contacter Ropagri</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <b>ROPAGRI SRL</b>
+        <p>Entreprise agricole familiale basee a Berloz depuis 1993. Prestations agricoles completes, pomme de terre de A a Z et gestion d'exploitation.</p>
+      </div>
+      <div class="foot-links">
+        <b>Navigation</b>
+        <a href="index.html">Accueil</a>
+        <a href="pomme-de-terre.html">Pomme de terre</a>
+        <a href="gestion-exploitation.html">Gestion d'exploitation</a>
+        <a href="materiel.html">Materiel</a>
+        <a href="a-propos.html">A propos</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="foot-links">
+        <b>Contact</b>
+        <a href="mailto:info@ropagri.be">info@ropagri.be</a>
+        <a href="tel:+32475823186">+32 475 82 31 86</a>
+        <a href="https://www.facebook.com/ropagri" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/ropagriteam/" target="_blank" rel="noopener">Instagram @ropagriteam</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      Rue de la Forge 22, 4257 Berloz — TVA BE 0450.392.081 — © <span id="yr"></span> ROPAGRI SRL
+    </div>
+  </div>
+</footer>
+
+<!--
+  Checklist medias a recuperer pour la page Materiel (priorite haute) :
+  - Photos du parc de tracteurs (vue d'ensemble + en intervention)
+  - Photos des camions
+  - Photos des arracheuses automotrices Grimme Varitron
+  - Photo de la moissonneuse-batteuse Claas Lexion
+  - Photos des machines specifiques (planteuses, semoirs Horsch Pronto, etc.)
+-->
+
+<script>
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach((entry)=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+},{threshold:.14});
+document.querySelectorAll('.reveal').forEach((el)=>io.observe(el));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+function initCarousel(trackId, stateId, prevId, nextId, items){
+  const track=document.getElementById(trackId);
+  const state=document.getElementById(stateId);
+  const prev=document.getElementById(prevId);
+  const next=document.getElementById(nextId);
+  if(!track||!state||!prev||!next||!items.length)return;
+
+  let index=0;
+  let timer;
+
+  track.innerHTML='';
+  items.forEach((item)=>{
+    const slide=document.createElement('figure');
+    slide.className='carousel-slide corners';
+    const img=document.createElement('img');
+    img.src=item.src;
+    img.alt=item.alt;
+    img.loading='lazy';
+    const figcaption=document.createElement('figcaption');
+    figcaption.textContent=item.caption;
+    slide.appendChild(img);
+    slide.appendChild(figcaption);
+    track.appendChild(slide);
+  });
+
+  function visibleCount(){
+    if(window.innerWidth<=720)return 1;
+    if(window.innerWidth<=1080)return 2;
+    return 3;
+  }
+
+  function maxIndex(){
+    return Math.max(0,items.length-visibleCount());
+  }
+
+  function render(){
+    const slide=track.children[0];
+    const step=slide?slide.getBoundingClientRect().width+parseFloat(getComputedStyle(track).gap||0):0;
+    track.style.transform='translateX(-'+(index*step)+'px)';
+    state.textContent='Photo '+String(index+1).padStart(2,'0')+'/'+String(items.length).padStart(2,'0');
+  }
+
+  function go(delta){
+    const max=maxIndex();
+    index=(index+delta+max+1)%(max+1);
+    render();
+  }
+
+  function startAuto(){
+    clearInterval(timer);
+    timer=setInterval(()=>go(1),5000);
+  }
+
+  prev.addEventListener('click',()=>{go(-1);startAuto();});
+  next.addEventListener('click',()=>{go(1);startAuto();});
+  window.addEventListener('resize',()=>{
+    if(index>maxIndex())index=maxIndex();
+    render();
+  });
+
+  render();
+  startAuto();
+}
+
+function initParallax(){
+  const items=document.querySelectorAll('.feature-media');
+  if(!items.length)return;
+  function update(){
+    const vh=window.innerHeight;
+    items.forEach((img)=>{
+      const rect=img.parentElement.getBoundingClientRect();
+      const center=rect.top+rect.height/2;
+      const offset=(center-vh/2)*0.12;
+      img.style.transform='translateY('+offset+'px) scale(1.15)';
+    });
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  window.addEventListener('resize',update);
+  update();
+}
+
+function initVideoFlow(playerId, categoryId, railId, statusId, prevId, nextId, videos){
+  const player=document.getElementById(playerId);
+  const categoryRail=document.getElementById(categoryId);
+  const rail=document.getElementById(railId);
+  const status=document.getElementById(statusId);
+  const prev=document.getElementById(prevId);
+  const next=document.getElementById(nextId);
+  if(!player||!categoryRail||!rail||!status||!prev||!next||!videos.length)return;
+
+  let index=0;
+  let activeCategory='Toutes';
+  let filteredVideos=[];
+  let timer;
+  const chips=[];
+  const categoryChips=[];
+  const buildUrl=(id)=>"https://www.youtube.com/embed/"+id+"?autoplay=1&mute=1&controls=1&rel=0&modestbranding=1&playsinline=1&loop=1&playlist="+id;
+
+  function detectCategory(title){
+    const text=title.toLowerCase();
+    if(text.includes('plantation')||text.includes('planting'))return 'Plantation';
+    if(text.includes('arrachage')||text.includes('recolte'))return 'Arrachage/Recolte';
+    if(text.includes('semis')||text.includes('moisson')||text.includes('ble'))return 'Semis/Moisson';
+    return 'Autres travaux';
+  }
+
+  function startAuto(){
+    clearInterval(timer);
+    timer=setInterval(()=>activate(index+1),45000);
+  }
+
+  function activate(i){
+    index=(i+filteredVideos.length)%filteredVideos.length;
+    player.src=buildUrl(filteredVideos[index].id);
+    chips.forEach((chip,chipIndex)=>chip.classList.toggle('active',chipIndex===index));
+    status.textContent="Lecture auto active - "+activeCategory+" - Video "+String(index+1).padStart(2,'0')+"/"+filteredVideos.length;
+  }
+
+  videos.forEach((video)=>{video.category=detectCategory(video.title);});
+  const categories=['Toutes'].concat(Array.from(new Set(videos.map((video)=>video.category))));
+
+  function renderVideoChips(){
+    rail.innerHTML='';
+    chips.length=0;
+    filteredVideos.forEach((video,i)=>{
+      const chip=document.createElement('button');
+      chip.type='button';
+      chip.className='video-chip';
+      chip.textContent='Video '+(i+1);
+      chip.title=video.title;
+      chip.addEventListener('click',()=>activate(i));
+      rail.appendChild(chip);
+      chips.push(chip);
+    });
+  }
+
+  function setCategory(category){
+    activeCategory=category;
+    filteredVideos=category==='Toutes' ? videos : videos.filter((video)=>video.category===category);
+    index=0;
+    categoryChips.forEach((chip)=>chip.classList.toggle('active',chip.dataset.cat===category));
+    renderVideoChips();
+    activate(0);
+  }
+
+  categories.forEach((category)=>{
+    const chip=document.createElement('button');
+    chip.type='button';
+    chip.className='video-category';
+    chip.dataset.cat=category;
+    chip.textContent=category;
+    chip.addEventListener('click',()=>setCategory(category));
+    categoryRail.appendChild(chip);
+    categoryChips.push(chip);
+  });
+
+  prev.addEventListener('click',()=>activate(index-1));
+  next.addEventListener('click',()=>activate(index+1));
+
+  setCategory('Toutes');
+  startAuto();
+
+  rail.addEventListener('mouseenter',()=>clearInterval(timer));
+  rail.addEventListener('mouseleave',startAuto);
+}
+
+initCarousel('carouselTrack','carouselState','carouselPrev','carouselNext',[
+  {src:'assets/banner/4.webp',alt:'Materiel agricole 1',caption:'Tracteurs en intervention'},
+  {src:'assets/realisations/5.webp',alt:'Materiel agricole 2',caption:'Transport agricole'},
+  {src:'assets/realisations/10.webp',alt:'Materiel agricole 3',caption:'Arrachage mecanise'},
+  {src:'assets/realisations/11.webp',alt:'Materiel agricole 4',caption:'Travaux de moisson'},
+  {src:'assets/banner/9.webp',alt:'Materiel agricole 5',caption:'Logistique de chantier'},
+  {src:'assets/realisations/2.webp',alt:'Materiel agricole 6',caption:'Travaux mecanises'},
+  {src:'assets/banner/6.webp',alt:'Materiel agricole 7',caption:'Materiel de terrain'},
+  {src:'assets/banner/7.webp',alt:'Materiel agricole 8',caption:'Travail en parcelle'},
+  {src:'assets/realisations/1.webp',alt:'Materiel agricole 9',caption:'Intervention de saison'},
+  {src:'assets/realisations/3.webp',alt:'Materiel agricole 10',caption:'Soutien aux cultures'},
+  {src:'assets/realisations/8.webp',alt:'Materiel agricole 11',caption:'Chantier en cours'}
+]);
+
+initParallax();
+
+initVideoFlow('videoPlayer','videoCategories','videoRail','videoState','videoPrev','videoNext',[
+  {id:'2BEDjYOAQjQ',title:'Arrachage PDT - 2 Grimme Varitron et 3 tracteurs Fendt - Ropagri'},
+  {id:'w3yCJG5UP2s',title:'Fendt 1050 Plantations 2021 - Ropagri SPRL'},
+  {id:'Q4dS9LNZ1zY',title:'Arrachage PDT - Grimme Varitron 470 et 470 XL - Ropagri'},
+  {id:'xyPgusfWkso',title:'Plantation de PDT en 16 rangs - Fendt et Grimme - Ropagri'},
+  {id:'SXvZo2jyJik',title:'FENDT 1050 at PLANTING POTATOES 2020 - Ropagri'},
+  {id:'ib9q0sTJcfE',title:'Arrachage PDT - AVR Puma 3 et Grimme Varitron 470'},
+  {id:'0i-gu-LLJSY',title:'Semis de bles en Fendt 1050 et Horsch Pronto 6 - Ropagri'},
+  {id:'XUOgnKzfAYI',title:'Plantation PDT en Fendt 936 G7 et Grimme - Ropagri'},
+  {id:'sXEsKJ6W8fc',title:'Planting Potatoes - Fendt 1050 et Grimme GL 860 - Ropagri'},
+  {id:'9K275D41VBg',title:'Arrachage de PDT 2021 - Grimme EVO 290 et Varitron 470 - Ropagri'},
+  {id:'SbKcAhNcBlY',title:'Claas Lexion 670 TT - Fendt 930 et 936 - Ropagri a la moisson'},
+  {id:'Y5NZXd01G3Y',title:'Plantation PDT 2025 avec 4 tracteurs Fendt - Ropagri'}
+]);
+</script>
+</body>
+</html>
